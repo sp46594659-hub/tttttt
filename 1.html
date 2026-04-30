@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>🎀 HAPPY BIRTHDAY MY PRINCESS 🎀 | Love Letter Unfolds With Every Match</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe0f0 50%, #ffd0e8 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .game-container { width: 100%; max-width: 900px; margin: 20px; perspective: 1200px; }
+    .page {
+      display: none;
+      background: rgba(255, 248, 252, 0.96);
+      backdrop-filter: blur(10px);
+      border-radius: 80px;
+      padding: 40px 30px;
+      box-shadow: 0 30px 50px rgba(255, 105, 180, 0.25), 0 0 0 4px #ffc0dd, 0 0 0 10px #ff99cc;
+      animation: floatIn 0.6s cubic-bezier(0.34, 1.2, 0.8, 1);
+    }
+    @keyframes floatIn { 0% { opacity: 0; transform: rotateY(90deg) scale(0.8); } 100% { opacity: 1; transform: rotateY(0deg) scale(1); } }
+    .active-page { display: flex; flex-direction: column; align-items: center; }
+    h1 { font-size: 2.4rem; font-weight: 900; background: linear-gradient(135deg, #e84362, #ff85b3, #ff6b9d); -webkit-background-clip: text; background-clip: text; color: transparent; margin: 5px 0; text-align: center; }
+    h2 { color: #b84e72; font-weight: 800; background: #ffe0ecdd; padding: 8px 24px; border-radius: 60px; font-size: 1.3rem; }
+    
+    .journey-panel { width: 100%; margin: 20px 0; background: linear-gradient(145deg, #fff5fa, #ffeef4); border-radius: 80px; padding: 30px 20px; border: 2px solid #ffc0dd; }
+    .comparison-container { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 40px; flex-wrap: wrap; }
+    .memory-card { text-align: center; flex: 1; min-width: 220px; transition: transform 0.3s; }
+    .memory-card:hover { transform: translateY(-8px); }
+    .era-badge { font-size: 1.4rem; font-weight: 800; background: #ffd9e8; display: inline-block; padding: 6px 28px; border-radius: 60px; margin-bottom: 18px; color: #c45a7a; }
+    .era-photo { width: 270px; height: 270px; object-fit: cover; border-radius: 50%; border: 6px solid #ffbbdd; box-shadow: 0 20px 30px rgba(0,0,0,0.15); transition: all 0.4s; background: #fff0f5; }
+    .era-photo:hover { transform: scale(1.03); border-color: #ff88aa; }
+    .arrow-divider { font-size: 3rem; color: #ff88aa; animation: floatArrow 2s ease-in-out infinite; }
+    @keyframes floatArrow { 0%,100% { transform: translateX(0); } 50% { transform: translateX(10px); } }
+    .quote-text { margin-top: 20px; font-style: italic; color: #b35d7e; background: #fff0f7; display: inline-block; padding: 8px 25px; border-radius: 60px; font-size: 0.9rem; }
+    
+    button { background: linear-gradient(95deg, #ff85b3, #ffa5c3); border: none; color: white; font-weight: bold; font-size: 1.2rem; padding: 14px 32px; border-radius: 50px; margin: 15px 0 10px; cursor: pointer; box-shadow: 0 6px 0 #bb5577; transition: 0.07s linear; position: relative; }
+    button:active { transform: translateY(4px); box-shadow: 0 2px 0 #bb5577; }
+    
+    .moving-btn { transition: left 0.2s ease, top 0.2s ease; position: relative; }
+    .floating-message { position: fixed; background: #ffa5c3; color: white; padding: 8px 20px; border-radius: 60px; font-weight: bold; z-index: 1000; animation: fadeUp 0.8s ease forwards; pointer-events: none; white-space: nowrap; }
+    @keyframes fadeUp { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; transform: translateY(-10px); } 80% { opacity: 1; transform: translateY(-20px); } 100% { opacity: 0; transform: translateY(-35px); } }
+    
+    .challenge-box { background: #fff5f8ee; border-radius: 50px; padding: 25px; margin: 20px 0; width: 100%; text-align: center; border: 1px solid #ffc0dd; }
+    .riddle-text { font-size: 1.3rem; background: #ffe0f0; color: #c45a7a; padding: 20px; border-radius: 40px; margin: 15px 0; font-weight: 600; }
+    .answer-input { padding: 12px; font-size: 1.1rem; border-radius: 50px; border: 2px solid #ff99bb; width: 80%; margin: 15px 0; text-align: center; background: #fff0f5; }
+    
+    .error-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 220, 240, 0.94); backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center; z-index: 10000; }
+    .error-card { background: #fff0f7; border-radius: 70px; padding: 30px; max-width: 380px; text-align: center; border: 4px solid #ff99cc; box-shadow: 0 0 40px #ff88aa; animation: shakeError 0.4s ease; }
+    @keyframes shakeError { 0%,100%{ transform: translateX(0);} 25%{ transform: translateX(-8px);} 75%{ transform: translateX(8px);} }
+    .error-img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 4px solid #ffbbdd; margin: 15px 0; }
+    .close-error { background: #ff99bb; margin-top: 20px; padding: 10px 25px; font-size: 1rem; box-shadow: 0 4px 0 #aa6688; }
+    
+    .memory-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 20px 0; }
+    .card { background: #ffc0dd; height: 90px; border-radius: 25px; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; cursor: pointer; transition: 0.2s; box-shadow: 0 6px 0 #bb7799; }
+    .card.flipped { background: #ffe4f0; transform: scale(0.98); box-shadow: 0 2px 0 #bb7799; }
+    .card.matched { visibility: hidden; opacity: 0; pointer-events: none; }
+    
+    /* Beautiful Love Letter Box */
+    .love-letter-container {
+      background: linear-gradient(145deg, #fff0f7, #ffe8f0);
+      border-radius: 60px;
+      padding: 22px;
+      margin-top: 25px;
+      width: 100%;
+      border: 3px solid #ffbbdd;
+      box-shadow: 0 10px 25px #ffaacc66;
+      transition: all 0.4s;
+    }
+    .letter-title {
+      font-size: 1.2rem;
+      color: #cc6688;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .letter-content {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #6b3a4e;
+      min-height: 180px;
+      padding: 18px;
+      background: #fffafc;
+      border-radius: 40px;
+      margin-top: 8px;
+      text-align: left;
+      line-height: 1.6;
+      font-family: 'Poppins', 'Courier New', monospace;
+      white-space: pre-wrap;
+      box-shadow: inset 0 0 10px #ffe0ec;
+    }
+    .match-counter {
+      color: #ff88aa;
+      font-size: 0.85rem;
+      margin-top: 8px;
+      text-align: center;
+    }
+    
+    .video-wrapper { width: 100%; border-radius: 40px; overflow: hidden; margin: 15px 0; border: 4px solid #ffbbdd; }
+    video { width: 100%; display: block; border-radius: 36px; }
+    
+    .final-surprise-container { width: 100%; margin: 20px 0 15px; text-align: center; animation: bouncePop 0.6s ease-out; background: #fff0f7dd; border-radius: 60px; padding: 20px; border: 2px solid #ffb7d2; }
+    .surprise-photo { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 6px solid #ffc0dd; margin-bottom: 15px; }
+    .surprise-message { font-size: 1.2rem; font-weight: bold; color: #b84366; background: #fff5f8; padding: 12px 20px; border-radius: 60px; display: inline-block; }
+    @keyframes bouncePop { 0% { transform: scale(0); opacity: 0; } 60% { transform: scale(1.05); } 100% { transform: scale(1); opacity: 1; } }
+    
+    .progress { width: 100%; background: #ffd9e8; border-radius: 50px; height: 12px; margin: 10px 0; }
+    .progress-fill { width: 0%; height: 12px; background: linear-gradient(90deg, #ff88bb, #ffc0dd); border-radius: 50px; transition: width 0.5s; }
+    .photo { width: 220px; height: 220px; object-fit: cover; border-radius: 50%; border: 5px solid #ffb7d2; margin: 10px; }
+    .small-gallery { display: flex; gap: 15px; justify-content: center; margin: 15px 0; flex-wrap: wrap; }
+    .gallery-img { width: 80px; height: 80px; border-radius: 20px; border: 3px solid #ffbbdd; object-fit: cover; transition: transform 0.2s; }
+    .gallery-img:hover { transform: scale(1.05); }
+    footer { font-size: 0.7rem; color: #cc7799; margin-top: 15px; text-align: center; }
+    .heart-beat { animation: heartBeat 1s ease infinite; display: inline-block; }
+    @keyframes heartBeat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  </style>
+</head>
+<body>
+
+<div class="game-container">
+  
+  <!-- PAGE 1: THEN & NOW PANEL -->
+  <div id="page1" class="page active-page">
+    <div class="progress"><div class="progress-fill" id="progressFill" style="width: 8%;"></div></div>
+    <img src="little.png" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 5px; object-fit: cover;" onerror="this.src='https://placehold.co/80x80/FFB7D2/FFFFFF?text=🌸'">
+    <h1>🎀 HAPPY BIRTHDAY MY PRINCESS 🎀</h1>
+    <div class="journey-panel">
+      <div class="comparison-container">
+        <div class="memory-card">
+          <div class="era-badge"><i class="fas fa-child"></i> LITTLE PRINCESS</div>
+          <img id="youngerPhoto" class="era-photo" src="little.png" alt="Little Princess" onerror="this.src='https://placehold.co/400x400/FFD0E8/FFFFFF?text=Little+Princess'">
+          <div class="quote-text">"A heart full of dreams & giggles"</div>
+        </div>
+        <div class="arrow-divider"><i class="fas fa-long-arrow-alt-right"></i></div>
+        <div class="memory-card">
+          <div class="era-badge"><i class="fas fa-crown"></i> BEAUTIFUL NOW</div>
+          <!-- CHANGED: younger.png → big.png -->
+          <img id="olderPhoto" class="era-photo" src="big.png" alt="Beautiful Queen" onerror="this.src='https://placehold.co/400x400/FFB7D2/FFFFFF?text=Beautiful+Queen'">
+          <div class="quote-text">"A graceful queen who lights up my world"</div>
+        </div>
+      </div>
+      <div class="small-gallery">
+        <img class="gallery-img" src="little.png" alt="Memory 1" onerror="this.src='https://placehold.co/100x100/FFC0DD/FFFFFF?text=🌸'">
+        <!-- CHANGED: younger.png → big.png -->
+        <img class="gallery-img" src="big.png" alt="Memory 2" onerror="this.src='https://placehold.co/100x100/FFC0DD/FFFFFF?text=💕'">
+        <img class="gallery-img" src="little.png" alt="Memory 3" onerror="this.src='https://placehold.co/100x100/FFC0DD/FFFFFF?text=🎀'">
+      </div>
+      <div class="bloom-badge"><i class="fas fa-star-of-life"></i> Every day you grow more radiant <i class="fas fa-star-of-life"></i></div>
+    </div>
+    <div id="instantBoomMsg" style="background:#ffbbdddd; padding:10px 20px; border-radius:60px; margin:10px; font-weight:bold; color:#b34e72;">💖💖 GLITTER RAIN CELEBRATES YOUR JOURNEY! 💖💖</div>
+    <button id="startQuestBtn"><i class="fas fa-star-of-life"></i> Begin the Royal Quest 🌸</button>
+    <footer>💕 Click the moving button to start your adventure 💕</footer>
+  </div>
+
+  <!-- PAGE 2: PASSWORD CHALLENGE -->
+  <div id="page2" class="page">
+    <h2>🔐 PINK SECRET GATE 🔐</h2>
+    <img src="c.png" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin: 10px; border: 3px solid #ffbbdd;" onerror="this.src='https://placehold.co/100x100/FFB7D2/FFFFFF?text=🔑'">
+    <div class="challenge-box">
+      <i class="fas fa-heart" style="font-size: 2.5rem; color:#ff77aa;"></i>
+      <div class="riddle-text">🌸 "What's the sweetest nickname I always call you? (Hint: starts with B or P)" 🌸</div>
+      <input type="text" id="riddleAnswer" class="answer-input" placeholder="Type your answer here...">
+      <button id="checkRiddleBtn"><i class="fas fa-key"></i> Unlock Magic</button>
+      <div id="riddleMsg" style="margin-top:10px; font-weight:bold; color:#d46b8f;"></div>
+    </div>
+    <div id="hintBomb" style="font-size:0.8rem;">💭 Need a clue? <span id="hintReveal" style="cursor:pointer; background:#ff99bb; padding:5px 15px; border-radius:40px; color:white;">✨ Hint ✨</span></div>
+  </div>
+
+  <!-- PAGE 3: MEMORY GAME WITH BIRTHDAY LOVE LETTER DIVIDED INTO 4 PARTS -->
+  <div id="page3" class="page">
+    <h2>🧸 MEMORY MATCH & LOVE LETTER 🧸</h2>
+    <img src="little.png" style="width: 70px; height: 70px; border-radius: 50%; object-fit: cover; margin: 5px;" onerror="this.src='https://placehold.co/70x70/FFC0DD/FFFFFF?text=🧸'">
+    <p style="color:#b34e72;">Match the pairs → Each match reveals a piece of my heart for you! <i class="fas fa-heart heart-beat" style="color:#ff6699;"></i></p>
+    <div class="memory-grid" id="memoryGrid"></div>
+    <div id="memoryStatus" style="color: #cc6688; font-weight:bold; margin: 5px;">Matches: 0 / 4</div>
+    <button id="resetMemoryBtn" style="background:#ff99bb;">⟳ Shuffle & Restart</button>
+    
+    <!-- BEAUTIFUL LOVE LETTER BOX - Shows progressively with each match -->
+    <div id="loveLetterContainer" class="love-letter-container">
+      <div class="letter-title">
+        <i class="fas fa-envelope-open-text"></i> 💌 MY BIRTHDAY LOVE LETTER TO YOU 💌 <i class="fas fa-heart" style="color:#ff6699;"></i>
+      </div>
+      <div id="letterContent" class="letter-content">
+        ✨ Complete the matches to read my heartfelt message... ✨
+      </div>
+      <div class="match-counter" id="matchCounter">❤️ 0 matches completed • 4 needed to read full letter ❤️</div>
+    </div>
+    
+    <div style="margin: 10px;"><button id="unlockAfterMemory" disabled style="background:#dd99bb;">🔒 Finish all matches → Next Level</button></div>
+  </div>
+
+  <!-- PAGE 4: PARTY BOMB BURST -->
+  <div id="page4" class="page">
+    <h2>💖 PARTY BOMB BURST 💖</h2>
+    <img id="bombImg" style="width: 170px; height: 170px; border-radius: 50%; object-fit: cover; border: 4px solid #ffbbdd;" src="c.png" alt="Party Bomb" onerror="this.src='https://placehold.co/300x300/FF99BB/FFFFFF?text=🎀+BOMB+🎀'">
+    <p style="color:#c95a7a;">Give it a BIG click for glitter & confetti magic! 🎉</p>
+    <button id="superBombBtn"><i class="fas fa-bomb"></i> BURST THE PINK BOMB!!! 💥</button>
+    <div id="bombMessage" style="margin:15px; font-size:1.2rem; font-weight:bold; color:#bb6688;"></div>
+    <button id="toFinalBtn" style="background:#ff88aa;">➡️ Open Final Surprise ⭐</button>
+  </div>
+
+  <!-- PAGE 5: FINAL VIDEO + SURPRISE -->
+  <div id="page5" class="page">
+    <h1>🎬 HAPPY BIRTHDAY FINALE 🎬</h1>
+    <!-- CHANGED: younger.png → big.png -->
+    <img id="finalPortrait" class="photo" src="big.png" alt="Beautiful Queen" onerror="this.src='https://placehold.co/400x400/FFB7D2/FFFFFF?text=💖+MY+LOVE+💖'">
+    <div class="video-wrapper">
+      <video id="birthdayVideoFinal" controls playsinline>
+        <source src="v.mp4" type="video/mp4">
+        Your browser doesn't support video. Happy Birthday! 🎀
+      </video>
+    </div>
+    <div id="finalSurpriseContainer" style="display: none;" class="final-surprise-container">
+      <!-- CHANGED: younger.png → big.png -->
+      <img id="surprisePhotoImg" class="surprise-photo" src="big.png" alt="Birthday Surprise" onerror="this.src='https://placehold.co/400x400/FFB7D2/FFFFFF?text=✨+SURPRISE+✨'">
+      <div class="surprise-message" id="surpriseMessageText">💖 You are my everything, Baby! 💖</div>
+    </div>
+    <div class="challenge-box" style="background:#fff0f5; margin-top: 5px;">
+      <i class="fas fa-crown"></i> You're the Queen of my heart! 👑
+      <div style="margin:15px;"><button id="restartAllBtn"><i class="fas fa-sync-alt"></i> Play Again</button></div>
+    </div>
+    <footer>💕 Watch the video → a special photo will appear! 💕</footer>
+  </div>
+</div>
+
+<canvas id="confettiCanvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;"></canvas>
+
+<script>
+  // ==================== DIVIDED LOVE LETTER (4 PARTS - ONE PER MATCH) ====================
+  // The beautiful birthday message divided into 4 parts
+  const loveLetterParts = [
+    "💖 Happy Birthday, my love, my darling, my beautiful wife! 💖\n\nToday is all about celebrating you — the most beautiful, kind-hearted, and incredible woman I know. But honestly, one day will never be enough to truly appreciate everything you are and everything you do.\n\n✨ You are not just beautiful on the outside (though you absolutely take my breath away every single day), but your real beauty lies in your heart — in your kindness, your patience, your strength, and the way you care for everyone around you.",
+    
+    "💕 The way you love is so pure, so selfless, and so deep that I feel lucky every single day to be the one who receives it.\n\n🌟 I see how hard you work, even when no one else notices. I see your efforts, your sacrifices, your dedication — and I want you to know that none of it goes unnoticed by me. You give your best in everything you do, and that is something I admire more than words can ever express.",
+    
+    "🌸 You inspire me to be a better person just by being who you are.\n\nAnd then there's your cute side — the little things you do, the way you smile, the way you laugh, the way you get excited — it melts my heart every time. You have this beautiful way of turning ordinary moments into something special, just by being there.\n\n💫 Thank you for loving me the way you do. Thank you for standing by me, supporting me, and believing in me even when I doubt myself.",
+    
+    "💖 Thank you for making our life so warm, so full of love, and so meaningful.\n\nI may not always say it perfectly, but I truly appreciate you — every effort, every sacrifice, every little thing you do. You are my happiness, my peace, and my greatest blessing.\n\n🎀 On your birthday, I just want you to feel as loved as you make me feel every single day. You deserve all the happiness, all the success, and all the love in the world.\n\n💗 I love you more than words can ever fully express. Happy Birthday, my beautiful wife! 💗"
+  ];
+
+  // CONFETTI ENGINE
+  const canv = document.getElementById('confettiCanvas');
+  const ctxCanv = canv.getContext('2d');
+  let particles = [], animFrame = null;
+  function resizeCanvas() { canv.width = window.innerWidth; canv.height = window.innerHeight; }
+  window.addEventListener('resize', resizeCanvas); resizeCanvas();
+  
+  class Particle {
+    constructor(x, y, vx, vy, size, color, type='confetti') {
+      this.x=x; this.y=y; this.vx=vx; this.vy=vy; this.size=size; this.color=color; this.type=type; this.alpha=1; this.gravity=0.16;
+    }
+    update() { this.vy+=this.gravity; this.x+=this.vx; this.y+=this.vy; this.vx*=0.98; this.vy*=0.98; this.alpha-=0.01; return this.alpha>0 && this.y<canv.height+150; }
+    draw(ctx) { ctx.save(); ctx.globalAlpha=this.alpha; ctx.fillStyle=this.color; if(this.type==='confetti') ctx.fillRect(this.x,this.y,this.size,this.size*0.6); else { ctx.beginPath(); ctx.arc(this.x,this.y,this.size/2,0,Math.PI*2); ctx.fill(); } ctx.restore(); }
+  }
+  
+  function addBurst(cx, cy, intensity=130, extra=true) {
+    let cols=['#ff88bb','#ffaacc','#ff99cc','#ffbbdd','#ffc0dd']; 
+    for(let i=0;i<intensity;i++){ let a=Math.random()*Math.PI*2, s=Math.random()*7+2, vx=Math.cos(a)*s*(Math.random()*1.5+0.5), vy=Math.sin(a)*s*(Math.random()*1.5+0.5), sz=Math.random()*8+3, col=cols[Math.floor(Math.random()*cols.length)], type=Math.random()>0.4?'confetti':'glitter'; particles.push(new Particle(cx,cy,vx,vy,sz,col,type)); }
+    if(extra) for(let i=0;i<intensity/2;i++){ let rx=Math.random()*canv.width, ry=Math.random()*canv.height*0.7; particles.push(new Particle(rx,ry,(Math.random()-0.5)*6,Math.random()*-5-1,Math.random()*7+3,`hsl(${Math.random()*360},80%,70%)`,'glitter')); }
+    startAnim();
+  }
+  
+  function startAnim() { if(animFrame) cancelAnimationFrame(animFrame); function animate(){ ctxCanv.clearRect(0,0,canv.width,canv.height); let alive=false; for(let i=0;i<particles.length;i++){ if(particles[i].update()){ alive=true; particles[i].draw(ctxCanv); }else{ particles.splice(i,1); i--; } } if(alive) animFrame=requestAnimationFrame(animate); else { cancelAnimationFrame(animFrame); animFrame=null; ctxCanv.clearRect(0,0,canv.width,canv.height); } } animate(); }
+  function smallGlitter(a=45){ for(let i=0;i<a;i++){ let x=Math.random()*canv.width, y=Math.random()*canv.height*0.7; particles.push(new Particle(x,y,(Math.random()-0.5)*5,Math.random()*-4-1,Math.random()*6+3,`hsl(${Math.random()*360},75%,70%)`,'glitter')); } startAnim(); }
+  function triggerWelcome() { addBurst(canv.width/2,canv.height/2,150,true); setTimeout(()=>{ addBurst(canv.width*0.3,canv.height*0.6,90,true); addBurst(canv.width*0.7,canv.height*0.4,90,true); },180); setTimeout(()=>{ addBurst(canv.width*0.5,canv.height*0.8,100,true); smallGlitter(70); let b=document.getElementById('instantBoomMsg'); if(b){ b.innerHTML="🎀💖 BOOM! PINK GLITTER RAIN! HAPPY BIRTHDAY BABY! 💖🎀"; } },400); }
+  
+  function showWrong() { let modal=document.createElement('div'); modal.className='error-modal'; modal.innerHTML=`<div class="error-card"><img class="error-img" src="c.png" alt="cute mistake" onerror="this.src='https://placehold.co/300x300/FFB7D2/FFFFFF?text=👑+OOPS+👑'"><div class="error-text">🌸 My Highness, please try again 🌸</div><div class="error-sub">💭 Run your beautiful brain, princess! 💭</div><button class="close-error"><i class="fas fa-smile-wink"></i> I'll think again ✨</button></div>`; document.body.appendChild(modal); modal.querySelector('.close-error').addEventListener('click',()=>modal.remove()); modal.addEventListener('click',(e)=>{if(e.target===modal) modal.remove();}); addBurst(canv.width/2,canv.height/2,25,false); smallGlitter(35); }
+
+  // Moving button (only page1)
+  let movingActive=true, attempts=0; const startBtn=document.getElementById('startQuestBtn');
+  function showMsg(msg,target){ let r=target.getBoundingClientRect(); let d=document.createElement('div'); d.className='floating-message'; d.innerText=msg; d.style.left=`${r.left+r.width/2-70}px`; d.style.top=`${r.top-35}px`; document.body.appendChild(d); setTimeout(()=>d.remove(),800); }
+  function moveAway(e){ if(!movingActive) return; e.preventDefault(); e.stopPropagation(); let msgs=["💕 Baby, catch me if you can! 💕","🎀 Come on, try harder! 🎀","🌸 You're getting warm... 🌸","💖 Click me properly, love! 💖","✨ A little faster, princess! ✨"]; showMsg(msgs[Math.floor(Math.random()*msgs.length)],startBtn); let cont=document.getElementById('page1'); if(cont){ let cr=cont.getBoundingClientRect(), br=startBtn.getBoundingClientRect(), maxX=cr.width-br.width-30, maxY=cr.height-br.height-50; startBtn.style.position='relative'; startBtn.style.left=`${Math.max(10,Math.random()*maxX)}px`; startBtn.style.top=`${Math.max(10,Math.random()*maxY)}px`; startBtn.style.transition='left 0.2s ease, top 0.2s ease'; } attempts++; smallGlitter(12); if(attempts>=6 && movingActive){ movingActive=false; startBtn.style.left='0'; startBtn.style.top='0'; showMsg("🎉 Yay! You caught me! Now click to continue! 🎉",startBtn); addBurst(canv.width/2,canv.height/2,60,true); startBtn.removeEventListener('mouseenter',moveAway); startBtn.removeEventListener('click',preventMove); startBtn.addEventListener('click',()=>showPage(2)); } }
+  function preventMove(e){ if(movingActive){ e.preventDefault(); e.stopPropagation(); moveAway(e); } }
+  if(startBtn){ startBtn.style.position='relative'; startBtn.addEventListener('mouseenter',moveAway); startBtn.addEventListener('click',preventMove); }
+
+  let currPage=1; const pages={1:document.getElementById('page1'),2:document.getElementById('page2'),3:document.getElementById('page3'),4:document.getElementById('page4'),5:document.getElementById('page5')};
+  function showPage(id){ Object.values(pages).forEach(p=>p.classList.remove('active-page')); pages[id].classList.add('active-page'); currPage=id; smallGlitter(25); if(id===5){ let v=document.getElementById('birthdayVideoFinal'); if(v){ v.muted=false; v.play().catch(e=>console.log("User interaction needed")); smallGlitter(50); addBurst(canv.width/2,canv.height/2,70,true); } document.getElementById('finalSurpriseContainer').style.display='none'; window.surpriseFlag=false; } if(id===4) document.getElementById('bombMessage').innerHTML=''; let pct= id===1?10: id===2?30: id===3?55: id===4?80:100; document.getElementById('progressFill').style.width=pct+'%'; if(id===3){ resetLoveLetterDisplay(); } }
+
+  document.getElementById('checkRiddleBtn').addEventListener('click',()=>{ let ans=document.getElementById('riddleAnswer').value.trim().toLowerCase(); if(['baby','babe','princess','babygirl','my love','sweetheart','darling','cutie'].includes(ans)){ document.getElementById('riddleMsg').innerHTML="✅ Yay! You unlocked the next magic! ✅"; smallGlitter(60); addBurst(canv.width/2,canv.height/2,70,true); setTimeout(()=>showPage(3),1000); } else { showWrong(); document.getElementById('riddleMsg').innerHTML="❌ Oops! My Highness, try again! ❌"; } });
+  document.getElementById('hintReveal').addEventListener('click',()=>{ document.getElementById('riddleMsg').innerHTML="💖 Hint: Starts with B and ends with Y 💖"; });
+
+  // Memory Game with Love Letter progression
+  const emojis=['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼']; 
+  let cards=[], flipped=[], matched=0, locked=false;
+  const memGrid=document.getElementById('memoryGrid'), memStat=document.getElementById('memoryStatus'), unlockMem=document.getElementById('unlockAfterMemory');
+  const loveLetterDiv = document.getElementById('letterContent');
+  const matchCounterSpan = document.getElementById('matchCounter');
+  
+  let currentMatchedCount = 0;
+  let letterPartsRevealed = 0;
+  
+  function updateLoveLetterDisplay() {
+    if (currentMatchedCount === 0) {
+      loveLetterDiv.innerHTML = "✨ Complete the matches to read my heartfelt message... ✨";
+      matchCounterSpan.innerHTML = `❤️ 0 matches completed • 4 needed to read full letter ❤️`;
+    } else {
+      // Show combined text of all revealed parts
+      let fullText = "";
+      for (let i = 0; i < currentMatchedCount && i < loveLetterParts.length; i++) {
+        fullText += loveLetterParts[i];
+        if (i < currentMatchedCount - 1) fullText += "\n\n✦ ──── ✦ ──── ✦\n\n";
+      }
+      loveLetterDiv.innerHTML = fullText;
+      matchCounterSpan.innerHTML = `❤️ ${currentMatchedCount} / 4 matches completed • ${4 - currentMatchedCount} more to go! ❤️`;
+      
+      // Auto-scroll to see the new message
+      loveLetterDiv.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+  
+  function resetLoveLetterDisplay() {
+    currentMatchedCount = 0;
+    letterPartsRevealed = 0;
+    updateLoveLetterDisplay();
+  }
+  
+  function advanceLoveLetter() {
+    if (currentMatchedCount < loveLetterParts.length) {
+      currentMatchedCount++;
+      updateLoveLetterDisplay();
+      // Trigger extra glitter for each part revealed
+      smallGlitter(40);
+      addBurst(canv.width/2, canv.height/2, 30, false);
+    }
+  }
+  
+  function initGame(){
+    let pairs=4, selected=emojis.slice(0,pairs), deck=[...selected,...selected];
+    for(let i=deck.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [deck[i],deck[j]]=[deck[j],deck[i]]; }
+    cards=deck.map((e,idx)=>({id:idx,emoji:e,flipped:false,matched:false}));
+    matched=0; flipped=[]; locked=false;
+    memStat.innerText=`Matches: 0 / 4`;
+    unlockMem.disabled=true;
+    unlockMem.innerText="🔒 Complete all matches → Next Level";
+    currentMatchedCount = 0;
+    updateLoveLetterDisplay();
+    render();
+  }
+  
+  function render(){ memGrid.innerHTML=''; cards.forEach((c,idx)=>{ let d=document.createElement('div'); d.classList.add('card'); if(c.flipped||c.matched) d.classList.add('flipped'); if(c.matched) d.classList.add('matched'); d.innerText=(c.flipped||c.matched)?c.emoji:'?'; d.addEventListener('click',()=>flip(idx)); memGrid.appendChild(d); }); }
+  
+  function flip(idx){ if(locked) return; let c=cards[idx]; if(c.matched||c.flipped) return; c.flipped=true; flipped.push(idx); render(); if(flipped.length===2){ locked=true; setTimeout(check,550); } }
+  
+  function check(){ let [i1,i2]=flipped; let c1=cards[i1],c2=cards[i2]; if(c1.emoji===c2.emoji){ 
+    c1.matched=true; c2.matched=true; c1.flipped=false; c2.flipped=false; matched++; 
+    memStat.innerText=`Matches: ${matched} / 4`; 
+    // IMPORTANT: Advance love letter with each match!
+    advanceLoveLetter();
+    if(matched===4){ 
+      memStat.innerText="✨ PERFECT! Love letter complete! ✨"; 
+      unlockMem.disabled=false; 
+      unlockMem.innerText="🎉 UNLOCK PARTY BOMB 🎉"; 
+      addBurst(canv.width/2,canv.height/2,100,true);
+      matchCounterSpan.innerHTML = `❤️ LETTER COMPLETE! You have my whole heart! ❤️`;
+    } 
+    smallGlitter(50); 
+  } else { 
+    c1.flipped=false; c2.flipped=false; 
+  } 
+  flipped=[]; locked=false; render(); }
+  
+  document.getElementById('resetMemoryBtn').addEventListener('click',()=>{ initGame(); });
+  unlockMem.addEventListener('click',()=>{ if(matched===4) showPage(4); else memStat.innerText="💕 Match all cards first, sweetie! 💕"; });
+  
+  document.getElementById('superBombBtn').addEventListener('click',()=>{ for(let i=0;i<3;i++){ setTimeout(()=>{ addBurst(canv.width/2,canv.height/2,130,true); addBurst(Math.random()*canv.width,Math.random()*canv.height,70,true); startAnim(); },i*110); } document.getElementById('bombMessage').innerHTML="💥🎀 KABOOOM! ENDLESS PINK GLITTER! HAPPY BIRTHDAY! 🎀💥"; smallGlitter(120); });
+  document.getElementById('toFinalBtn').addEventListener('click',()=>{ showPage(5); addBurst(canv.width/2,canv.height/2,110,true); startAnim(); });
+  document.getElementById('restartAllBtn').addEventListener('click',()=>{ document.getElementById('riddleAnswer').value=''; document.getElementById('riddleMsg').innerHTML=''; initGame(); movingActive=true; attempts=0; if(startBtn){ startBtn.style.left='0'; startBtn.style.top='0'; startBtn.removeEventListener('mouseenter',moveAway); startBtn.removeEventListener('click',preventMove); startBtn.addEventListener('mouseenter',moveAway); startBtn.addEventListener('click',preventMove); } showPage(1); particles=[]; startAnim(); setTimeout(()=>triggerWelcome(),200); });
+
+  // Video Surprise
+  const vid=document.getElementById('birthdayVideoFinal'), surpriseDiv=document.getElementById('finalSurpriseContainer'), surpriseImg=document.getElementById('surprisePhotoImg'), surpriseMsgSpan2=document.getElementById('surpriseMessageText');
+  let surpriseFlag=false;
+  function revealSurprise(){ if(surpriseFlag) return; surpriseFlag=true; surpriseDiv.style.display="block"; smallGlitter(120); addBurst(canv.width/2,canv.height/2,150,true); startAnim(); setTimeout(()=>{ 
+    // CHANGED: younger.png → big.png
+    surpriseImg.src="big.png"; 
+    surpriseMsgSpan2.innerHTML="✨ You are the most precious gift. Forever yours, my queen! ✨"; },800); }
+  if(vid){ vid.addEventListener('play',()=>setTimeout(revealSurprise,1200)); vid.addEventListener('playing',()=>setTimeout(revealSurprise,1000)); vid.addEventListener('timeupdate',function listener(){ if(vid.currentTime>2.0 && !surpriseFlag){ revealSurprise(); vid.removeEventListener('timeupdate',listener); } }); }
+  
+  window.addEventListener('load',()=>{ resizeCanvas(); initGame(); triggerWelcome(); });
+</script>
+</body>
+</html>
